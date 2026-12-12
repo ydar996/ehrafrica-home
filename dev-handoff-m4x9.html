@@ -27,7 +27,7 @@
     <p>The public marketing and SEO site for EHR-Africa, hosted on GitHub Pages
     at <code>https://www.ehrafrica.com</code> from the repo
     <code>github.com/ydar996/ehrafrica-home</code>. It is detached from the
-    application, which lives at <code>https://ehr-africa.netlify.app</code> and
+    application, which lives at <code>https://app.ehrafrica.com</code> and
     deploys from the private <code>EHR-Africa</code> repo on Netlify.</p>
 
     <h2>Rules of the Road</h2>
@@ -40,7 +40,7 @@
       <li>Keep the app links working on every page:
         <code>/login.html</code>, <code>/register.html</code>,
         <code>/patient-login.html</code>, and <code>/brochure.html</code> on
-        <code>ehr-africa.netlify.app</code>.</li>
+        <code>app.ehrafrica.com</code>.</li>
       <li>Handoff and readme pages stay <code>noindex</code> and unlinked.</li>
       <li>Collaborators get access to this repo only, never the app repo or servers.</li>
       <li>Mobile-first, degrades gracefully.</li>
@@ -63,9 +63,16 @@
       <tr><td>A</td><td>@</td><td>185.199.110.153</td></tr>
       <tr><td>A</td><td>@</td><td>185.199.111.153</td></tr>
       <tr><td>CNAME</td><td>www</td><td>ydar996.github.io</td></tr>
+      <tr><td>CNAME</td><td>app</td><td>ehr-africa.netlify.app</td></tr>
     </table>
     <p>GitHub Pages serves <code>www.ehrafrica.com</code> and redirects the apex
-    to <code>www</code>. HTTPS is provisioned automatically once DNS resolves.</p>
+    to <code>www</code>. HTTPS is provisioned automatically once DNS resolves.
+    <code>app.ehrafrica.com</code> is a domain alias on the Netlify
+    <code>ehr-africa</code> production site.</p>
+    <p>Migration details: <code>service-worker.js</code> and
+    <code>sw-cache-buster.js</code> are tombstones that unregister the app's
+    offline workers on this domain, and <code>404.html</code> forwards any
+    <code>*.html</code> path to the app domain.</p>
 
     <h2>Deploying</h2>
     <p>Push to <code>main</code>. GitHub Pages republishes in under a minute.

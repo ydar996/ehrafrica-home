@@ -8,6 +8,19 @@
   <meta name="theme-color" content="#008753">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Links to app pages on this domain from before the app moved to
+    // app.ehrafrica.com end in .html. Forward them to the app so old
+    // bookmarks keep working.
+    if (/\.html$/.test(window.location.pathname)) {
+      window.location.replace(
+        "https://app.ehrafrica.com" +
+          window.location.pathname +
+          window.location.search +
+          window.location.hash
+      );
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -18,7 +31,7 @@
         <a href="/pricing.html">Pricing</a>
         <a href="/about.html">About</a>
         <a href="/contact.html">Contact</a>
-        <a class="btn btn-primary" href="https://ehr-africa.netlify.app/register.html">Create Account</a>
+        <a class="btn btn-primary" href="https://app.ehrafrica.com/register.html">Create Account</a>
       </div>
     </nav>
   </header>
@@ -30,7 +43,7 @@
 
   <section class="section">
     <div class="container text-center">
-      <p><a class="btn btn-green" href="/">Back to the Homepage</a> <a class="btn btn-outline-green" href="https://ehr-africa.netlify.app/login.html">Sign In to the App</a></p>
+      <p><a class="btn btn-green" href="/">Back to the Homepage</a> <a class="btn btn-outline-green" href="https://app.ehrafrica.com/login.html">Sign In to the App</a></p>
     </div>
   </section>
 

@@ -9,7 +9,7 @@ be a developer to do routine edits.
 |-------|-------------|
 | The website files | This GitHub repo: `github.com/ydar996/ehrafrica-home` |
 | The live site | `https://www.ehrafrica.com` (published by GitHub Pages) |
-| The application | `https://ehr-africa.netlify.app` (separate system, separate repo) |
+| The application | `https://app.ehrafrica.com` (separate system, separate repo) |
 | The domain | Namecheap account, domain `ehrafrica.com` |
 
 Editing a file in this repo and pushing to `main` updates the live website

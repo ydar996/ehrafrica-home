@@ -2,7 +2,7 @@
 
 The public marketing and search-engine site for **EHR-Africa**, hosted on GitHub
 Pages at `https://www.ehrafrica.com`. It is deliberately **detached** from the
-application: the app itself lives at `https://ehr-africa.netlify.app` and is
+application: the app itself lives at `https://app.ehrafrica.com` and is
 deployed from the private `EHR-Africa` repo on Netlify.
 
 This split means marketing copy changes ship in seconds (push to `main`,
@@ -31,10 +31,10 @@ collaborators can be given access to this repo only.
 
 Every public page must keep a visible path to:
 
-- **Sign In:** `https://ehr-africa.netlify.app/login.html`
-- **Create Account:** `https://ehr-africa.netlify.app/register.html`
-- **Patient Portal:** `https://ehr-africa.netlify.app/patient-login.html`
-- **Brochure:** `https://ehr-africa.netlify.app/brochure.html`
+- **Sign In:** `https://app.ehrafrica.com/login.html`
+- **Create Account:** `https://app.ehrafrica.com/register.html`
+- **Patient Portal:** `https://app.ehrafrica.com/patient-login.html`
+- **Brochure:** `https://app.ehrafrica.com/brochure.html`
 
 These are contracts, not decoration. If the app's URLs change, update every
 page and every redirect stub.
@@ -74,10 +74,19 @@ The domain `ehrafrica.com` is registered at Namecheap. Required records:
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `ydar996.github.io` |
+| CNAME | `app` | `ehr-africa.netlify.app` |
 
 GitHub Pages then serves `www.ehrafrica.com` from this repo and redirects the
 apex `ehrafrica.com` to `www`. HTTPS is provisioned automatically by GitHub
-once DNS resolves (can take minutes to hours).
+once DNS resolves (can take minutes to hours). `app.ehrafrica.com` is a domain
+alias on the Netlify `ehr-africa` production site.
+
+**Cutover note:** `@` and `www` previously pointed at the Netlify production
+site; those records are replaced by the ones above. The app's own service
+worker files are tombstoned in this repo (`service-worker.js`,
+`sw-cache-buster.js`) so returning browsers unregister them, and `404.html`
+forwards any `*.html` path to `app.ehrafrica.com` so old app links keep
+working.
 
 ## Local Preview
 
