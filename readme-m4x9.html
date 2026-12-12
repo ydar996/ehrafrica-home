@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Readme | EHR-Africa Marketing Site</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .doc { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+    .doc h1 { color: var(--dark-green); }
+    .doc h2 { color: var(--primary-green); margin-top: 36px; }
+    .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    .doc th, .doc td { border: 1px solid #d5d5c5; padding: 8px 10px; text-align: left; }
+    .doc th { background: var(--warm-gray); }
+    .doc code { background: var(--warm-gray); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <h1>Site Readme: ehrafrica-home</h1>
+    <p>This page is intentionally unlinked and marked <code>noindex,nofollow</code>.
+    It is the repo <code>README.md</code> rendered in the browser.</p>
+
+    <h2>Structure</h2>
+    <table>
+      <tr><th>Path</th><th>Purpose</th></tr>
+      <tr><td><code>index.html</code></td><td>Homepage with JSON-LD structured data</td></tr>
+      <tr><td><code>features.html</code></td><td>Full feature catalogue</td></tr>
+      <tr><td><code>pricing.html</code></td><td>Pricing inquiry page</td></tr>
+      <tr><td><code>about.html</code></td><td>About EHR-Africa and Work Chop Inc.</td></tr>
+      <tr><td><code>contact.html</code></td><td>Contact page</td></tr>
+      <tr><td><code>styles.css</code></td><td>Shared styles</td></tr>
+      <tr><td><code>sitemap.xml</code></td><td>Every public page. Update on add or rename</td></tr>
+      <tr><td><code>robots.txt</code></td><td>Allow all, points at sitemap</td></tr>
+      <tr><td><code>CNAME</code></td><td>Custom domain. Never delete</td></tr>
+      <tr><td><code>login/</code> and friends</td><td>Redirect stubs into the app</td></tr>
+    </table>
+
+    <h2>The App Links Contract</h2>
+    <ul>
+      <li>Sign In: <code>https://ehr-africa.netlify.app/login.html</code></li>
+      <li>Create Account: <code>https://ehr-africa.netlify.app/register.html</code></li>
+      <li>Patient Portal: <code>https://ehr-africa.netlify.app/patient-login.html</code></li>
+      <li>Brochure: <code>https://ehr-africa.netlify.app/brochure.html</code></li>
+    </ul>
+    <p>These are contracts, not decoration. If the app's URLs change, update
+    every page and every redirect stub.</p>
+
+    <h2>Editing and Publishing</h2>
+    <p>Edit files and push to <code>main</code>. GitHub Pages republishes
+    automatically, typically in under a minute. Local preview: open
+    <code>index.html</code> or run <code>python -m http.server 5500</code>.</p>
+  </div>
+</body>
+</html>

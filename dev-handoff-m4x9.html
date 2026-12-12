@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Handoff | EHR-Africa Marketing Site</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .doc { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+    .doc h1 { color: var(--dark-green); }
+    .doc h2 { color: var(--primary-green); margin-top: 36px; }
+    .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    .doc th, .doc td { border: 1px solid #d5d5c5; padding: 8px 10px; text-align: left; }
+    .doc th { background: var(--warm-gray); }
+    .doc code { background: var(--warm-gray); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <h1>Developer Handoff: EHR-Africa Marketing Site</h1>
+    <p>This page is intentionally unlinked and marked <code>noindex,nofollow</code>.
+    It exists so a developer can be handed a URL instead of a document.</p>
+
+    <h2>What This Is</h2>
+    <p>The public marketing and SEO site for EHR-Africa, hosted on GitHub Pages
+    at <code>https://www.ehrafrica.com</code> from the repo
+    <code>github.com/ydar996/ehrafrica-home</code>. It is detached from the
+    application, which lives at <code>https://ehr-africa.netlify.app</code> and
+    deploys from the private <code>EHR-Africa</code> repo on Netlify.</p>
+
+    <h2>Rules of the Road</h2>
+    <ol>
+      <li>No build step, no framework, no npm. Plain HTML and CSS only.</li>
+      <li>Unique <code>&lt;title&gt;</code>, meta description, canonical, and OG
+      tags per page. Exactly one <code>&lt;h1&gt;</code> per page.</li>
+      <li>Update <code>sitemap.xml</code> on every page add, rename, or removal.</li>
+      <li>Never delete <code>CNAME</code>; deleting it unlinks the domain.</li>
+      <li>Keep the app links working on every page:
+        <code>/login.html</code>, <code>/register.html</code>,
+        <code>/patient-login.html</code>, and <code>/brochure.html</code> on
+        <code>ehr-africa.netlify.app</code>.</li>
+      <li>Handoff and readme pages stay <code>noindex</code> and unlinked.</li>
+      <li>Collaborators get access to this repo only, never the app repo or servers.</li>
+      <li>Mobile-first, degrades gracefully.</li>
+      <li>House style: no em or en dashes in copy or docs; Title Case for
+      headings and buttons; no timelines in documents.</li>
+    </ol>
+
+    <h2>Redirect Stubs</h2>
+    <p>App pages declare canonical URLs on <code>ehrafrica.com</code>. The
+    folders <code>login/</code>, <code>register/</code>, <code>brochure/</code>,
+    <code>pharmacy/</code>, and <code>pharmacy-user-manual/</code> each contain
+    an <code>index.html</code> that redirects to the matching app page so those
+    URLs never 404. Keep them unless the app's canonical tags change.</p>
+
+    <h2>DNS (Namecheap)</h2>
+    <table>
+      <tr><th>Type</th><th>Host</th><th>Value</th></tr>
+      <tr><td>A</td><td>@</td><td>185.199.108.153</td></tr>
+      <tr><td>A</td><td>@</td><td>185.199.109.153</td></tr>
+      <tr><td>A</td><td>@</td><td>185.199.110.153</td></tr>
+      <tr><td>A</td><td>@</td><td>185.199.111.153</td></tr>
+      <tr><td>CNAME</td><td>www</td><td>ydar996.github.io</td></tr>
+    </table>
+    <p>GitHub Pages serves <code>www.ehrafrica.com</code> and redirects the apex
+    to <code>www</code>. HTTPS is provisioned automatically once DNS resolves.</p>
+
+    <h2>Deploying</h2>
+    <p>Push to <code>main</code>. GitHub Pages republishes in under a minute.
+    Local preview: <code>python -m http.server 5500</code> in the repo folder.</p>
+  </div>
+</body>
+</html>
